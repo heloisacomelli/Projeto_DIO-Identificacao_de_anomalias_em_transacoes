@@ -1,6 +1,6 @@
 # Detecção de Fraude em Transações de Cartão de Crédito
 
-Projeto em Python desenvolvido no notebook [`identificacao_de_anomalias.ipynb`](identificacao_de_anomalias.ipynb), utilizando a base de dados carregada diretamente via URL (<https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv>), sem versionar o arquivo CSV no repositório.
+Projeto em Python desenvolvido no notebook [`identificacao_de_anomalias.ipynb`](identificacao_de_anomalias.ipynb), utilizando a base de dados carregada diretamente via URL ([creditcard.csv](https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv)), sem versionar o arquivo CSV no repositório.
 
 ---
 
@@ -140,6 +140,3 @@ O SHAP mede a **contribuição média absoluta** (`mean(|SHAP value|)`) de cada 
 1. **Criação da coluna `Hour` a partir de `Time`:** alterei `Time` para `Hour` (`(df["Time"] // 3600) % 24`) para que o modelo avalie se existe relação entre o **horário do dia** e a incidência de fraudes — o que faz mais sentido do que usar o total de segundos decorridos desde a primeira até a última transação.
 2. **Remoção das colunas originais `Time` e `Amount`:** diferente da Expert, na separação de `x` e `y`, retirei `Time` e `Amount` das variáveis de entrada (`x`, mantendo `Class` em `y`) para que a discrepância entre os valores brutos não atrapalhasse a aprendizagem dos modelos — usando no lugar `Hour` e `Amount_log`.
 3. **Padronização sem vazamento de dados (*data leakage*):** apliquei `.fit_transform()` do `StandardScaler` **apenas nos dados de treino** (`x_train`) e `.transform()` nos dados de teste (`x_test`), preservando as cópias `x_train_bruto` e `x_test_bruto` para que o `Pipeline`, o `GridSearchCV` e o `SHAP` fizessem o escalonamento uma única vez sobre os dados originais.
-#   P r o j e t o _ D I O - I d e n t i f i c a c a o _ d e _ a n o m a l i a s _ e m _ t r a n s a c o e s  
- #   P r o j e t o _ D I O - I d e n t i f i c a c a o _ d e _ a n o m a l i a s _ e m _ t r a n s a c o e s  
- 
